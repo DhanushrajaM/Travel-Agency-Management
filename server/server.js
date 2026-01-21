@@ -11,7 +11,8 @@ app.use(cookieParser());
 
 app.use("/api/customers", require("./routes/customer"));
 app.use("/api/users",require("./routes/users"));
-app.use("/api/package",require("./routes/travelPackage"))
+app.use("/api/package",require("./routes/travelPackage"));
+app.use("/api/booking",require("./routes/packageBooking"));
 db.sequelize.sync()
   .then(() => {
     console.log("Database connected");

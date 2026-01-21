@@ -50,7 +50,7 @@ exports.updatePackage=async(req,res)=>{
 
 exports.deletePackage=async(req,res)=>{
     try{
-        const deleted = await TravelPackage.destroy(req.body,{where:{package_id:req.params.id}});
+        const deleted = await TravelPackage.destroy({where:{package_id:req.params.id}});
          if (!deleted) {
            return res.status(404).json({ message: "Package not found" });
          }

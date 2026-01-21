@@ -5,7 +5,7 @@ const { authorize } = require('../middelware/roleMiddeleware');
 const router=express.Router();
 
 router.post('/register',authenticateStaff,authorize('admin'),userRegister);
-router.post('/login',authenticateStaff,loginUsers);
+router.post('/login',loginUsers);
 router.post('/logout',logout)
 router.get('/',authenticateStaff,authorize('admin'),getAllUsers);
 router.get('/:id',authenticateStaff,getUserById);
